@@ -6,7 +6,7 @@ def check_collision(nova_posicao, barreiras):
             return True
     return False
 
-def aperta_teclas_mov():
+def aperta_teclas_mov(event, player):
     if event.type == pygame.KEYDOWN:
         # Dependendo da tecla, altera a velocidade
         if player.speedx == 0 and player.speedy == 0:
