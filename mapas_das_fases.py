@@ -10,35 +10,43 @@ YELLOW = (255, 215, 0)
 class Mapa():
     def __init__(self, screen):
         self.barreiras = []
+        self.screen = screen
+        self.screen.fill(BLACK)
     
-    def paredes(self, x, y, w, h, screen):
-        screen.fill(BLACK)
+    def paredes(self, x, y, w, h):
         rect = pygame.Rect(x, y, w, h)
-        pygame.draw.rect(screen, YELLOW, rect)
+        pygame.draw.rect(self.screen, YELLOW, rect)
         self.barreiras.append(rect)
 
+class Mapa1(Mapa):
+    def __init__(self, screen):
+        super().__init__(screen)
     def mapa_level1(self):
         # Construção do labirinto - Fase 1
         # Bordas do labirinto
-        self.paredes(0, 0, 50, 800, self.screen)     # Parede esquerda
-        self.paredes(0, 0, 800, 50, self.screen)     # Parede superior
-        self.paredes(0, 750, 800, 50, self.screen)   # Parede inferior
-        self.paredes(750, 0, 50, 800, self.screen)   # Parede direita
+        self.paredes(0, 0, 50, 800)     # Parede esquerda
+        self.paredes(0, 0, 800, 50)     # Parede superior
+        self.paredes(0, 750, 800, 50)   # Parede inferior
+        self.paredes(750, 0, 50, 800)   # Parede direita
         # Labirinto interno
-        self.paredes(100,100,50,250, self.screen)
-        self.paredes(50,450,100,150, self.screen)
-        self.paredes(100,100,150,250, self.screen)
-        self.paredes(250,300,50,500, self.screen)
-        self.paredes(300,600,200,150, self.screen)
-        self.paredes(400,0,300,200, self.screen)
-        self.paredes(400,200,50,250, self.screen)
-        self.paredes(400,400,200,50, self.screen)
-        self.paredes(550,400,50,300, self.screen)
-        self.paredes(700,250,50,550, self.screen)
-        self.paredes(350,150,50,50, self.screen)
-        self.paredes(650,700,50,50, self.screen)
+        self.paredes(100,100,50,250)
+        self.paredes(50,450,100,150)
+        self.paredes(100,100,150,250)
+        self.paredes(250,300,50,500)
+        self.paredes(300,600,200,150)
+        self.paredes(400,0,300,200)
+        self.paredes(400,200,50,250)
+        self.paredes(400,400,200,50)
+        self.paredes(550,400,50,300)
+        self.paredes(700,250,50,550)
+        self.paredes(350,150,50,50)
+        self.paredes(650,700,50,50)
 
         return self.barreiras
+
+class Mapa2(Mapa):
+    def __init__(self, screen):
+        super().__init__(screen)
 
     def mapa_level2(self):
         # Construção do labirinto - Fase 2
@@ -66,6 +74,10 @@ class Mapa():
         self.paredes(650,100,50,700)
 
         return self.barreiras
+
+class Mapa3(Mapa):
+    def __init__(self, screen):
+        super().__init__(screen)
 
     def mapa_level3(self):
         # Bordas do labirinto

@@ -26,6 +26,7 @@ def fase1(screen, WIDTH, HEIGHT, player, tempo_inicial):
     player.rect.x = 50
     player.rect.y = 700
     font = pygame.font.SysFont(None, 36)
+
     
     # Lista de peixes1
     peixes1 = [
@@ -145,7 +146,7 @@ def fase1(screen, WIDTH, HEIGHT, player, tempo_inicial):
     state = FASE1
     # Inicia o jogo 
     while state != QUIT and state != GAMEOVER:
-        mapa1 = Mapa(screen)
+        mapa1 = Mapa1(screen)
         barreiras1 = mapa1.mapa_level1() # Desenha o labirinto
         #tempo
         tempo_atual = pygame.time.get_ticks() - tempo_inicial
@@ -326,7 +327,7 @@ def fase2(screen, WIDTH, HEIGHT, player, tempo_inicial):
     # Loop da fase
     while state != QUIT and state != GAMEOVER:
         screen.fill((0, 0, 0))  # Limpa a tela
-        mapa2 = Mapa(screen)
+        mapa2 = Mapa2(screen)
         barreiras2 = mapa2.mapa_level2() # Desenha o labirinto
         # Atualiza o tempo
         tempo_atual = pygame.time.get_ticks() - tempo_inicial
@@ -522,7 +523,7 @@ def fase3(screen, WIDTH, HEIGHT, player, tempo_inicial):
     # Loop da fase
     while state != QUIT and state != GAMEOVER:
         screen.fill((0, 0, 0))  # Limpa a tela
-        mapa3 = Mapa(screen)
+        mapa3 = Mapa3(screen)
         barreiras3 = mapa3.mapa_level3() # Desenha o labirinto   # Desenha o labirinto
         # Atualiza o tempo
         tempo_atual = pygame.time.get_ticks() - tempo_inicial
