@@ -158,21 +158,7 @@ def fase1(screen, WIDTH, HEIGHT, player, tempo_inicial):
                 return QUIT
             # Verifica se apertou alguma tecla.
             if state == FASE1:
-                if event.type == pygame.KEYDOWN:
-                    # Dependendo da tecla, altera a velocidade
-                    if player.speedx == 0 and player.speedy == 0:
-                        if event.key == pygame.K_LEFT:
-                            player.speedx = -5
-                            player.speedy = 0
-                        if event.key == pygame.K_RIGHT:
-                            player.speedx = 5
-                            player.speedy = 0
-                        if event.key == pygame.K_UP:        
-                            player.speedy =- 5
-                            player.speedx = 0
-                        if event.key == pygame.K_DOWN:
-                            player.speedy = 5
-                            player.speedx = 0
+                aperta_teclas_mov(event, player)
         
         if check_collision(player.rect.move(player.speedx, player.speedy), barreiras):
             player.speedx = 0
@@ -350,20 +336,7 @@ def fase2(screen, WIDTH, HEIGHT, player, tempo_inicial):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return QUIT
-            if event.type == pygame.KEYDOWN:
-                if player.speedx == 0 and player.speedy == 0:
-                    if event.key == pygame.K_LEFT:
-                        player.speedx = -5
-                        player.speedy = 0
-                    if event.key == pygame.K_RIGHT:
-                        player.speedx = 5
-                        player.speedy = 0
-                    if event.key == pygame.K_UP:
-                        player.speedy = -5
-                        player.speedx = 0
-                    if event.key == pygame.K_DOWN:
-                        player.speedy = 5
-                        player.speedx = 0
+            aperta_teclas_mov(event, player)
         if check_collision(player.rect.move(player.speedx, player.speedy), barreiras):
             player.speedx = 0
             player.speedy = 0
@@ -558,20 +531,7 @@ def fase3(screen, WIDTH, HEIGHT, player, tempo_inicial):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return QUIT
-            if event.type == pygame.KEYDOWN:
-                if player.speedx == 0 and player.speedy == 0:
-                    if event.key == pygame.K_LEFT:
-                        player.speedx = -5
-                        player.speedy = 0
-                    if event.key == pygame.K_RIGHT:
-                        player.speedx = 5
-                        player.speedy = 0
-                    if event.key == pygame.K_UP:
-                        player.speedy = -5
-                        player.speedx = 0
-                    if event.key == pygame.K_DOWN:
-                        player.speedy = 5
-                        player.speedx = 0
+            aperta_teclas_mov(event, player)
         if check_collision(player.rect.move(player.speedx, player.speedy), barreiras):
             player.speedx = 0
             player.speedy = 0
