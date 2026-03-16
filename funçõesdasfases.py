@@ -145,7 +145,8 @@ def fase1(screen, WIDTH, HEIGHT, player, tempo_inicial):
     state = FASE1
     # Inicia o jogo 
     while state != QUIT and state != GAMEOVER:
-        barreiras = mapa_level1(screen) # Desenha o labirinto
+        mapa1 = Mapa1(screen)
+        barreiras1 = mapa1.mapa_level1() # Desenha o labirinto
         #tempo
         tempo_atual = pygame.time.get_ticks() - tempo_inicial
         minutos = tempo_atual // 60000
@@ -160,7 +161,7 @@ def fase1(screen, WIDTH, HEIGHT, player, tempo_inicial):
             if state == FASE1:
                 aperta_teclas_mov(event, player)
         
-        if check_collision(player.rect.move(player.speedx, player.speedy), barreiras):
+        if check_collision(player.rect.move(player.speedx, player.speedy), barreiras1):
             player.speedx = 0
             player.speedy = 0
 
@@ -172,7 +173,7 @@ def fase1(screen, WIDTH, HEIGHT, player, tempo_inicial):
 
             # ----- Gera saídas
 
-        player.move(barreiras)  # Move o personagem
+        player.move(barreiras1)  # Move o personagem
         player.draw(screen) # Desenha o personagem
         screen.blit(tempo_surface, (0, 0))  # Desenha o tempo na tela
         pygame.display.update()  # Atualiza a tela
@@ -325,7 +326,8 @@ def fase2(screen, WIDTH, HEIGHT, player, tempo_inicial):
     # Loop da fase
     while state != QUIT and state != GAMEOVER:
         screen.fill((0, 0, 0))  # Limpa a tela
-        barreiras = mapa_level2(screen)  # Desenha o labirinto
+        mapa2 = Mapa2(screen)
+        barreiras2 = mapa2.mapa_level2() # Desenha o labirinto
         # Atualiza o tempo
         tempo_atual = pygame.time.get_ticks() - tempo_inicial
         minutos = tempo_atual // 60000
@@ -337,7 +339,7 @@ def fase2(screen, WIDTH, HEIGHT, player, tempo_inicial):
             if event.type == pygame.QUIT:
                 return QUIT
             aperta_teclas_mov(event, player)
-        if check_collision(player.rect.move(player.speedx, player.speedy), barreiras):
+        if check_collision(player.rect.move(player.speedx, player.speedy), barreiras2):
             player.speedx = 0
             player.speedy = 0
         if pygame.sprite.spritecollideany(player, grupo_inimigos):
@@ -347,7 +349,7 @@ def fase2(screen, WIDTH, HEIGHT, player, tempo_inicial):
 
         # Atualiza inimigos (corrigido)
         grupo_inimigos.update(grupo_tiros_inimigos)
-        grupo_tiros_inimigos.update(barreiras)
+        grupo_tiros_inimigos.update(barreiras2)
         grupo_tiros_inimigos.draw(screen)
 
         # Desenha peixes restantes
@@ -359,7 +361,7 @@ def fase2(screen, WIDTH, HEIGHT, player, tempo_inicial):
         grupo_inimigos.draw(screen)
 
         # Move e desenha o jogador
-        player.move(barreiras)
+        player.move(barreiras2)
         player.draw(screen)
         screen.blit(tempo_surface, (0, 0))  # Desenha o tempo na tela
         pygame.display.update()
@@ -520,7 +522,8 @@ def fase3(screen, WIDTH, HEIGHT, player, tempo_inicial):
     # Loop da fase
     while state != QUIT and state != GAMEOVER:
         screen.fill((0, 0, 0))  # Limpa a tela
-        barreiras = mapa_level3(screen)   # Desenha o labirinto
+        mapa3 = Mapa3(screen)
+        barreiras3 = mapa3.mapa_level3() # Desenha o labirinto
         # Atualiza o tempo
         tempo_atual = pygame.time.get_ticks() - tempo_inicial
         minutos = tempo_atual // 60000
@@ -532,7 +535,7 @@ def fase3(screen, WIDTH, HEIGHT, player, tempo_inicial):
             if event.type == pygame.QUIT:
                 return QUIT
             aperta_teclas_mov(event, player)
-        if check_collision(player.rect.move(player.speedx, player.speedy), barreiras):
+        if check_collision(player.rect.move(player.speedx, player.speedy), barreiras3):
             player.speedx = 0
             player.speedy = 0
         # Atualiza inimigos (corrigido)
@@ -543,7 +546,7 @@ def fase3(screen, WIDTH, HEIGHT, player, tempo_inicial):
 
         # Atualiza inimigos (corrigido)
         grupo_inimigos.update(grupo_tiros_inimigos)
-        grupo_tiros_inimigos.update(barreiras)
+        grupo_tiros_inimigos.update(barreiras3)
         grupo_tiros_inimigos.draw(screen)
 
         # Desenha peixes restantes
@@ -555,7 +558,7 @@ def fase3(screen, WIDTH, HEIGHT, player, tempo_inicial):
         grupo_inimigos.draw(screen)
 
         # Move e desenha o jogador
-        player.move(barreiras)
+        player.move(barreiras3)
         player.draw(screen)
         screen.blit(tempo_surface, (0, 0))  # Desenha o tempo na tela
         pygame.display.update()
